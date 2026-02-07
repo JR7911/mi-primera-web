@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi primera página web</title>
+
+    <!-- AQUÍ VA EL CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <p id="mensaje"></p>
+        <h1>Hola, soy BATMAN</h1>
+        <p>Esta es mi primera página web creada en VS Code.</p>
+
+        <div class="card">
+            <h2>Sobre mí</h2>
+            <ul>
+                <li>Me gusta la tecnología</li>
+                <li>Quiero ser desarrollador web</li>
+                <li>Estoy aprendiendo HTML y CSS</li>
+            </ul>
+        </div>
+
+        <a href= a href="#" class="btn" id="btnSaludo">
+    Haz clic aquí
+</a>
+        <a href="https://www.google.com" target="_blank" class="btn">
+            Ir a Google
+        </a>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+<div class="card">
+    <h2>Contáctame</h2>
+
+    <form id="formulario">
+        <input type="text" id="nombre" placeholder="Tu nombre">
+        <input type="email" id="correo" placeholder="Tu correo">
+        <button type="submit" class="btn">Enviar</button>
+    </form>
+
+    <p id="error"></p>
+</div>
+
+ body {
+    background-color: #f9fafb;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    color: #1f2933;
+    margin: 0;
+    text-align: center;
+}
+
+h1 {
+    color: #91195f;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #6b7280;
+    font-size: 18px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: white;
+    margin: 10px auto;
+    padding: 10px;
+    width: 300px;
+    border-radius: 8px;
+}
+
+a {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: white;
+    background: #2563eb;
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+card {
+    background: rgb(255, 17, 17);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    text-decoration: none;
+    background: #1e88e5;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    .container {
+        padding: 20px 10px;
+    }
+
+    li {
+        width: 100%;
+    }
+}
+body {
+    background-color: #f9fafb;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    color: #1f2933;
+    margin: 0;
+}
+
+h1 {
+    color: #2563eb;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #1f2933;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #6b7280;
+    font-size: 18px;
+}
+.card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1e40af;
+} 
+.btn.verde {
+    background: #16a34a;
+}
+
+.btn.azul {
+    background: #2563eb;
+}
+
+.btn.rojo {
+    background: #dc2626;
+}
+
+.animar {
+    transform: scale(1.1);
+    transition: 0.3s;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+#error {
+    color: red;
+    margin-top: 10px;
+}
+
+const boton = document.getElementById("btnSaludo");
+const mensaje = document.getElementById("mensaje");
+
+let contador = 0;
+
+boton.addEventListener("click", function () {
+    contador++;
+
+    boton.classList.remove("verde", "azul", "rojo");
+
+    if (contador === 1) {
+        mensaje.textContent = "👋 Primer clic";
+        boton.classList.add("verde");
+    } else if (contador === 2) {
+        mensaje.textContent = "😄 Segundo clic";
+        boton.classList.add("azul");
+    } else {
+        mensaje.textContent = "🔥 Ya dominas JavaScript";
+        boton.classList.add("rojo");
+    }
+
+    boton.classList.add("animar");
+
+    setTimeout(() => {
+        boton.classList.remove("animar");
+    }, 300);
+});
+formulario.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    if (nombre.value === "" || correo.value === "") {
+        error.style.color = "red";
+        error.textContent = "❌ Todos los campos son obligatorios";
+        return;
+    }
+
+    if (!correo.value.includes("@")) {
+        error.style.color = "red";
+        error.textContent = "❌ El correo no es válido";
+        return;
+    }
+
+    // GUARDAR EN LOCALSTORAGE
+    localStorage.setItem("nombreUsuario", nombre.value);
+
+    error.style.color = "green";
+    error.textContent = "✅ Datos guardados correctamente";
+
+    formulario.reset();
+});
+
+const nombre = document.getElementById("nombre");
+const correo = document.getElementById("correo");
+const error = document.getElementById("error");
+
+formulario.addEventListener("submit", function (e) {
+    e.preventDefault(); // evita que se recargue
+
+    if (nombre.value === "" || correo.value === "") {
+        error.textContent = "❌ Todos los campos son obligatorios";
+        return;
+    }
+
+    if (!correo.value.includes("@")) {
+        error.textContent = "❌ El correo no es válido";
+        return;
+    }
+
+    error.style.color = "green";
+    error.textContent = "✅ Formulario enviado correctamente";
+});
+
+const nombreGuardado = localStorage.getItem("nombreUsuario");
+
+if (nombreGuardado) {
+    document.querySelector("h1").textContent =
+        "Hola, " + nombreGuardado + " 👋";
+}
